@@ -1,0 +1,28 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Cloudflare / secrets (never commit the password)
+.wrangler
+.dev.vars
+.env
+.env.*
+
+# Original, un-optimised photos live here; only the optimised copies in public/photos ship.
+# They carry GPS locations and are huge, so never commit them.
+# The leading slash matters: without it, macOS (which ignores letter case) would also hide public/photos.
+/photos-source/
+/Photos/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+.playwright-mcp/

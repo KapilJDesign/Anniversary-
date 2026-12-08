@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npm run worker:dev`. Never commit .dev.vars.
+# In production set the real value with:  npx wrangler secret put SITE_PASSWORD
+SITE_PASSWORD=change-me

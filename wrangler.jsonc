@@ -1,0 +1,18 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard. It is also the first part of the public address.
+  "name": "our-little-universe",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Every request runs the Worker first so nothing (page, script, photo) is served without the
+    // password cookie. The Worker also serves byte ranges for /media/ (Safari needs them for audio/video).
+    "run_worker_first": true
+  }
+  // Secret (set once, never committed):  npx wrangler secret put SITE_PASSWORD
+  // Local testing:                       copy .dev.vars.example to .dev.vars
+}
