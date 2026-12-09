@@ -18,10 +18,11 @@ export const site = {
   anniversaryDate: '2017-12-10',
 
   /**
-   * While true, a small "Sample content" tag is shown on every screen and missing photos show
-   * helpful placeholders. Set to false when all real content is in.
+   * While true, a small "Sample content" tag is shown on every screen, photos show their file name,
+   * and the music button shows before a song is added. It is off now. Turn it on again while you
+   * are replacing placeholder words.
    */
-  sampleMode: true,
+  sampleMode: false,
 
   welcome: {
     /** The polaroid that "develops" on the first screen. */
@@ -46,6 +47,9 @@ export const site = {
   /**
    * Games she must finish (not win) before the last chapter opens.
    * Remove an id to make it optional.
+   * "Our little world" is hidden for now (see chapters.ts), so its two games, 'know-me' and
+   * 'comfort-of-us', are not listed. Add them back when that chapter comes back, and not before:
+   * a required game she cannot reach would keep the last page locked.
    */
   finaleRequires: [
     'where-were-we',
@@ -53,8 +57,6 @@ export const site = {
     'zoom',
     'guess-year',
     'order-up',
-    'know-me',
-    'comfort-of-us',
   ],
 } as const
 

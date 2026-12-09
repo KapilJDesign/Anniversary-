@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { site } from '@/config/site'
+import { chapters } from '@/config/chapters'
 import {
   comfortQuestions,
   sentenceQuestions,
@@ -148,7 +149,12 @@ const specs: GameSpec[] = [
   },
 ]
 
-export const games: GameDef[] = specs.map((spec) => ({ ...spec, Component: lazy(spec.load) }))
+const shownChapters = new Set(chapters.map((chapter) => chapter.id))
+
+/** Games in a hidden chapter are left out, so they can't be opened from a saved link either. */
+export const games: GameDef[] = specs
+  .filter((spec) => shownChapters.has(spec.chapter))
+  .map((spec) => ({ ...spec, Component: lazy(spec.load) }))
 
 export const findGame = (chapter: string | undefined, id: string | undefined): GameDef | undefined =>
   games.find((g) => g.chapter === chapter && g.id === id)

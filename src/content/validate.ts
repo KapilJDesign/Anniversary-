@@ -94,7 +94,9 @@ export function validateContent(): void {
     if (!results[game.id]?.length) warn(`Game "${game.id}": add result messages to results in questions.ts`)
   }
   for (const id of site.finaleRequires) {
-    if (!games.some((g) => g.id === id)) warn(`site.finaleRequires: no game with id "${id}"`)
+    if (!games.some((g) => g.id === id)) {
+      warn(`site.finaleRequires: no playable game with id "${id}". Is its chapter hidden? A required game she cannot reach keeps the last page locked.`)
+    }
   }
 
   if (reasons.length < 5) warn('Reasons I love you: add at least 5 so the deck feels generous')

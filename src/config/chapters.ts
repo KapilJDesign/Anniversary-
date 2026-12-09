@@ -8,10 +8,15 @@ export interface Chapter {
   /** One line shown in the chapter menu. */
   blurb: string
   mood: Mood
+  /**
+   * Leaves the chapter out for now: it disappears from the menu and the progress line, and its games
+   * disappear too. Delete the line to bring it back (see "Hide or show a chapter" in the README).
+   */
+  hidden?: boolean
 }
 
-/** The eight chapters, in order. The id is also the first part of the URL hash (#/story). */
-export const chapters: Chapter[] = [
+/** Every chapter, in order. The id is also the first part of the URL hash (#/story). */
+const allChapters: Chapter[] = [
   {
     id: 'welcome',
     title: 'The invitation',
@@ -46,6 +51,8 @@ export const chapters: Chapter[] = [
     short: 'Our world',
     blurb: 'Comfort food, inside jokes and lazy Sundays.',
     mood: 'paper',
+    // Hidden for now, until its words are replaced with your own.
+    hidden: true,
   },
   {
     id: 'adventures',
@@ -69,5 +76,8 @@ export const chapters: Chapter[] = [
     mood: 'night',
   },
 ]
+
+/** The chapters she can see. Anything marked `hidden` is skipped everywhere: menu, progress line and "Up next". */
+export const chapters: Chapter[] = allChapters.filter((chapter) => !chapter.hidden)
 
 export const chapterIndex = (id: string): number => chapters.findIndex((c) => c.id === id)

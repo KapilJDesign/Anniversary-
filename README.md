@@ -1,8 +1,8 @@
 # Our Little Universe
 
-A private, phone-first anniversary experience: eight chapters, eleven small games built from your own photos and stories, and a letter at the end. It is a React + TypeScript site that you edit by changing a few content files, and a small Cloudflare Worker that keeps everything behind a password.
+A private, phone-first anniversary experience: eight chapters, eleven small games built from your own photos and stories, and a letter at the end. *Our little world* (with four of the games) is hidden for now, so she currently sees seven chapters and seven games. It is a React + TypeScript site that you edit by changing a few content files, and a small Cloudflare Worker that keeps everything behind a password.
 
-**What is real and what is sample.** The 126 photos in `Photos/` have been imported (resized, GPS removed) and are used for the timeline, the photo wall, the map and the photo games. Their dates, cities and landmarks are real, so those answers are true. The final letter, the "Things I don't say enough" cards and the "open when…" letters are your own words, tidied up from what you dictated. The rest of the *words* (stories, captions, quiz questions about habits, inside jokes) are placeholders written to show the tone and structure, so replace them with yours. A small "Sample content" tag stays on screen until you set `sampleMode: false` in `src/config/site.ts`.
+**What is real and what is sample.** The 126 photos in `Photos/` have been imported (resized, GPS removed) and are used for the timeline, the photo wall, the map and the photo games. Their dates, cities and landmarks are real, so those answers are true. The final letter, the "Things I don't say enough" cards and the "open when…" letters are your own words, tidied up from what you dictated. The rest of the *words* are placeholders written to show the tone and structure, so replace them with yours. The ones she can still see: the photo-wall captions and stories, the timeline and trip stories, the bucket list on the adventures page, the reveal lines and end-of-game messages in the games, and the "open when you need a reminder" letter. The habit quizzes, inside jokes and "two truths" are in the hidden chapter. The small "Sample content" tag is switched off (`sampleMode: false` in `src/config/site.ts`); set it to `true` to see it again while you edit.
 
 Please check these assumptions I made: the anniversary is **10 December 2017** (`anniversaryDate` in `site.ts`, which makes the last page say "Happy 9th anniversary"), and the lock-page hint says "DDMMYYYY". In *Quick, where?* I named a few places from the photos (Venice, Rajasthan, Himachal, the cathedral in Mysore). Please check them in `src/content/quickPlaces.ts`.
 
@@ -14,7 +14,7 @@ Please check these assumptions I made: the anniversary is **10 December 2017** (
 | Once upon a time | Scrolls through your relationship, oldest first, with a thread that draws itself. |
 | Remember this? | A wall of polaroids. She taps one, tries to remember, then reveals your story. |
 | How well do you remember us? | Where were we? · Who remembers this better? · Zoom into the memory · Guess the year · Put us in order, plus two bonus games: Piece it together (a photo torn into pieces) and Quick, where? (name the place before the bar runs out) |
-| Our little world | The Comfort of Us · How well do you know me? · Two truths and a lie · Finish my sentence, plus inside jokes and a notebook page that fills in as she plays. |
+| Our little world (hidden for now) | The Comfort of Us · How well do you know me? · Two truths and a lie · Finish my sentence, plus inside jokes and a notebook page that fills in as she plays. |
 | The adventures we've had | A map with pins, postcards for each trip, and a bucket list where she hearts what she wants to do first. |
 | Things I don't say enough | Reasons I love you (a deck of cards) and "open when…" letters. |
 | To be continued… | Locked until the required games are finished. Then: your most meaningful photo, your letter, and a closing constellation. |
@@ -103,6 +103,12 @@ The games read best when each photo has something recognisable in it. In `photoQ
 Put the song at `public/media/music/our-song.mp3`. A music button appears on its own once the file exists, and it plays only when she taps it.
 
 iPhone Safari will not play audio that does not answer byte-range requests. The Worker handles that for everything under `/media/`.
+
+### 5. Hide or show a chapter
+
+*Our little world* is hidden right now. To hide or show a chapter, add or remove `hidden: true` on it in `src/config/chapters.ts`. A hidden chapter leaves the menu and the progress line, and its games are left out too. If any of those games are listed in `finaleRequires` (`src/config/site.ts`), remove them there as well, or the last page can never open. The browser console warns you if you forget.
+
+To bring *Our little world* back: delete `hidden: true` from it, and add `'know-me'` and `'comfort-of-us'` back to `finaleRequires`.
 
 ## Put it online (Cloudflare)
 

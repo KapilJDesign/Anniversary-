@@ -5,7 +5,7 @@ import { useProgress } from '@/hooks/useProgress'
 import { MusicToggle } from './MusicToggle'
 
 /**
- * Constellation positions for the eight chapters. A slight zig-zag makes the progress line read
+ * Constellation positions for the chapters she can see. A slight zig-zag makes the progress line read
  * as a constellation rather than a plain progress bar.
  */
 const nodes = chapters.map((_, i) => ({

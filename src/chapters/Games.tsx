@@ -14,6 +14,7 @@ export default function Games() {
   const done = useProgress(requiredDoneCount)
   const finaleOpen = useProgress(isFinaleUnlocked)
   const total = site.finaleRequires.length
+  const more = games.some((g) => g.chapter !== 'games')
 
   return (
     <ChapterLayout
@@ -42,9 +43,11 @@ export default function Games() {
         ))}
       </ul>
 
-      <p className="mt-8 font-serif text-[1.15rem] italic leading-snug text-fg-soft">
-        There are more games waiting in the next chapter, too.
-      </p>
+      {more && (
+        <p className="mt-8 font-serif text-[1.15rem] italic leading-snug text-fg-soft">
+          There are more games waiting in the next chapter, too.
+        </p>
+      )}
 
       {finaleOpen && (
         <Button
