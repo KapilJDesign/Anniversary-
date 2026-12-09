@@ -20,6 +20,11 @@ dist-ssr
 /photos-source/
 /Photos/
 
+# The song is a commercial recording, and this repository and its GitHub Pages site are public, so it must
+# not be committed. `npm run deploy` still uploads it to the password-protected Cloudflare site from this
+# computer. Only remove this line for music you have the rights to publish.
+/public/media/music/
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json

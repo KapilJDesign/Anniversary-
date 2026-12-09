@@ -100,7 +100,9 @@ The games read best when each photo has something recognisable in it. In `photoQ
 
 ### 4. Music (optional)
 
-Put the song at `public/media/music/our-song.mp3`. A music button appears on its own once the file exists, and it plays only when she taps it.
+Put the song at `public/media/music/our-song.mp3`. A music button appears on its own once the file exists. It plays only when she taps it, fades in, and repeats until she pauses it. Trim any silence at the end of the file first, or the loop pauses there. The current song has its 3.5 seconds of silent tail cut off for that reason.
+
+`public/media/music/` is in `.gitignore` on purpose. The repository and the GitHub Pages preview are public, and a commercial recording must not be published there. `npm run deploy` builds on this computer and uploads the song to the password-protected Cloudflare site, so she hears it there. The Pages preview has no music button. To add music to Pages as well, commit a track you have the rights to and remove that line from `.gitignore`.
 
 iPhone Safari will not play audio that does not answer byte-range requests. The Worker handles that for everything under `/media/`.
 
