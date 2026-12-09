@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Checks whether a file (a song, a video) has been added yet, without downloading it. */
+/** Checks whether a media file (the song) has been added yet, without downloading it. */
 export function useAssetAvailable(src: string, kind: 'audio' | 'video'): boolean | null {
   const [available, setAvailable] = useState<boolean | null>(null)
 

@@ -36,8 +36,6 @@ function fade(element: HTMLAudioElement, to: number, ms: number, isCurrent: () =
  */
 export function MusicProvider({ children }: { children: ReactNode }) {
   const audio = useRef<HTMLAudioElement | null>(null)
-  const resumeLater = useRef(false)
-  const holders = useRef(new Set<string>())
   const generation = useRef(0)
   const available = useAssetAvailable(site.music.src, 'audio')
   const [playing, setPlaying] = useState(false)
@@ -63,7 +61,6 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const toggle = useCallback(() => {
     const element = getAudio()
-    resumeLater.current = false
     if (element.paused) {
       generation.current += 1
       element.volume = 0
@@ -78,40 +75,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     }
   }, [getAudio, startFade])
 
-  const suspend = useCallback(
-    (player = 'default') => {
-      const alone = holders.current.size === 0
-      holders.current.add(player)
-      const element = audio.current
-      if (!alone || !element || element.paused) return
-      resumeLater.current = true
-      void startFade(element, 0, 400).then((finished) => {
-        if (finished) element.pause()
-      })
-    },
-    [startFade],
-  )
-
-  const resume = useCallback(
-    (player = 'default') => {
-      if (!holders.current.delete(player) || holders.current.size > 0) return
-      const element = audio.current
-      if (!element || !resumeLater.current) return
-      resumeLater.current = false
-      generation.current += 1
-      element.volume = 0
-      element
-        .play()
-        .then(() => startFade(element, TARGET_VOLUME, 900))
-        .catch(() => setPlaying(false))
-    },
-    [startFade],
-  )
-
-  const value = useMemo<MusicApi>(
-    () => ({ available, playing, toggle, suspend, resume }),
-    [available, playing, toggle, suspend, resume],
-  )
+  const value = useMemo<MusicApi>(() => ({ available, playing, toggle }), [available, playing, toggle])
 
   return <MusicContext value={value}>{children}</MusicContext>
 }

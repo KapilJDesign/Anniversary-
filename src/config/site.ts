@@ -36,21 +36,6 @@ export const site = {
     title: 'Our song',
   },
 
-  /** Optional video message in the last chapter. Put an mp4 at this path. */
-  video: {
-    src: asset('/media/video/message.mp4'),
-    poster: asset('/photos/us/video-poster.jpg'),
-  },
-
-  /**
-   * Optional voice message in the last chapter: record it on your phone (Voice Memos) and save the
-   * file at this path. It appears like a voice note, and the letter above it is the transcript.
-   */
-  voice: {
-    src: asset('/media/audio/message.m4a'),
-    title: 'A message from me',
-  },
-
   /** The one photo you consider most meaningful. Revealed at the very end. */
   finalPhoto: {
     src: asset('/photos/library/2026-11-08-b17021.jpg'),

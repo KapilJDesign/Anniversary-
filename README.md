@@ -2,7 +2,7 @@
 
 A private, phone-first anniversary experience: eight chapters, eleven small games built from your own photos and stories, and a letter at the end. It is a React + TypeScript site that you edit by changing a few content files, and a small Cloudflare Worker that keeps everything behind a password.
 
-**What is real and what is sample.** The 126 photos in `Photos/` have been imported (resized, GPS removed) and are used for the timeline, the photo wall, the map and the photo games. Their dates, cities and landmarks are real, so those answers are true. The final letter is your own recorded message, in words. The rest of the *words* (stories, captions, "open when…" letters, quiz questions about habits, inside jokes) are placeholders written to show the tone and structure, so replace them with yours. A small "Sample content" tag stays on screen until you set `sampleMode: false` in `src/config/site.ts`.
+**What is real and what is sample.** The 126 photos in `Photos/` have been imported (resized, GPS removed) and are used for the timeline, the photo wall, the map and the photo games. Their dates, cities and landmarks are real, so those answers are true. The final letter, the "Things I don't say enough" cards and the "open when…" letters are your own words, tidied up from what you dictated. The rest of the *words* (stories, captions, quiz questions about habits, inside jokes) are placeholders written to show the tone and structure, so replace them with yours. A small "Sample content" tag stays on screen until you set `sampleMode: false` in `src/config/site.ts`.
 
 Please check these assumptions I made: the anniversary is **10 December 2017** (`anniversaryDate` in `site.ts`, which makes the last page say "Happy 9th anniversary"), and the lock-page hint says "DDMMYYYY". In *Quick, where?* I named a few places from the photos (Venice, Rajasthan, Himachal, the cathedral in Mysore). Please check them in `src/content/quickPlaces.ts`.
 
@@ -17,7 +17,7 @@ Please check these assumptions I made: the anniversary is **10 December 2017** (
 | Our little world | The Comfort of Us · How well do you know me? · Two truths and a lie · Finish my sentence, plus inside jokes and a notebook page that fills in as she plays. |
 | The adventures we've had | A map with pins, postcards for each trip, and a bucket list where she hearts what she wants to do first. |
 | Things I don't say enough | Reasons I love you (a deck of cards) and "open when…" letters. |
-| To be continued… | Locked until the required games are finished. Then: your most meaningful photo, your letter, an optional voice message and video, and a closing constellation. |
+| To be continued… | Locked until the required games are finished. Then: your most meaningful photo, your letter, and a closing constellation. |
 
 Her progress is saved on her phone (localStorage), so she can close the page and come back. Nothing is sent anywhere.
 
@@ -40,7 +40,7 @@ Handy while you work:
 
 ### 1. Settings: `src/config/site.ts`
 
-Your name, her name (optional), the anniversary date, the opening photo, the final photo, the music and video paths, and which games must be finished before the last chapter opens (`finaleRequires`).
+Your name, her name (optional), the anniversary date, the opening photo, the final photo, the music path, and which games must be finished before the last chapter opens (`finaleRequires`).
 
 ### 2. Words and questions: `src/content/`
 
@@ -54,7 +54,7 @@ Your name, her name (optional), the anniversary date, the opening photo, the fin
 | `quickPlaces.ts` | *Quick, where?*: the places, and a photo for each round |
 | `questions.ts` | The habit and personality games, and the kind messages shown at the end of every game |
 | `world.ts` | Inside jokes and the bucket list |
-| `letters.ts` | Reasons I love you, "open when…" letters, the final letter (the words of your recorded message) and the letter for five years from now |
+| `letters.ts` | The "Things I don't say enough" cards, the "open when…" letters (a blank line starts a new paragraph) and the final letter |
 | `library.ts` | Generated list of every imported photo. Do not edit by hand. |
 
 Photos are referenced with a short helper: `photo('2018-12-02-e5cb5b')` means `/photos/library/2018-12-02-e5cb5b.jpg`.
@@ -98,13 +98,11 @@ If a path has no file yet, the site shows a soft placeholder instead of a broken
 
 The games read best when each photo has something recognisable in it. In `photoQuestions.ts`, `focus` is where to aim the zoom, as a percentage of the photo from its top-left (`{ x: 49, y: 14 }` is the top of the Eiffel Tower), and `zoom` is how far in to start. The zoom never slides past the edge of the picture.
 
-### 4. Music, voice message and video (optional)
+### 4. Music (optional)
 
-- Song: `public/media/music/our-song.mp3`. A music button appears on its own once the file exists. It plays only when she taps it.
-- Voice message: record it on your phone (Voice Memos), send the recording to your Mac, and save it as `public/media/audio/message.m4a`. In the last chapter it appears as a voice note with a waveform, just below your letter (which is the written version of it). The song fades out while it plays and comes back afterwards. The words of the letter are in `letters.ts`, so you can read them as you record.
-- Video message: `public/media/video/message.mp4` (H.264, ideally under 20 MB), with an optional poster at `public/photos/us/video-poster.jpg`. The song pauses while the video plays.
+Put the song at `public/media/music/our-song.mp3`. A music button appears on its own once the file exists, and it plays only when she taps it.
 
-iPhone Safari will not play audio or video that does not answer byte-range requests. The Worker handles that for everything under `/media/`.
+iPhone Safari will not play audio that does not answer byte-range requests. The Worker handles that for everything under `/media/`.
 
 ## Put it online (Cloudflare)
 

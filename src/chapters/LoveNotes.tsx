@@ -142,7 +142,15 @@ function OpenWhen() {
         {letter && (
           <div className="px-7 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-3">
             <p className="font-hand text-[2.3rem] leading-none text-burgundy">open when {letter.when}</p>
-            <p className="mt-6 font-serif text-[1.3rem] leading-[1.7] text-fg">{letter.body}</p>
+            <div className="mt-6 space-y-5 font-serif text-[1.3rem] leading-[1.7] text-fg">
+              {letter.body
+                .split(/\n\s*\n/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean)
+                .map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+            </div>
             <p className="mt-6 font-hand text-[2.2rem] leading-none text-burgundy">{site.from}</p>
             <Button full className="mt-8" onClick={() => goBack('notes')}>
               Close the letter

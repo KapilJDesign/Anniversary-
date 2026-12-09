@@ -88,6 +88,7 @@ export interface OpenWhenLetter {
   when: string
   /** Optional shorter wording for the envelope, e.g. "you need a reminder". */
   short?: string
+  /** The letter. A blank line starts a new paragraph. */
   body: string
 }
 

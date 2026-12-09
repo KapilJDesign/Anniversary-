@@ -1,55 +1,66 @@
 /**
  * Chapter 7 — "Things I don’t say enough" and Chapter 8 — "To be continued…".
- * The most personal words on the site. Be specific rather than generic.
- * This is SAMPLE content: replace it with your own.
+ * The most personal words on the site: your own, tidied up from what you dictated. Edit them freely.
  */
 import type { OpenWhenLetter } from './types'
 
 export const notesIntro =
   'I’m better at jokes than at saying these out loud. So here they are, written down, where I can’t chicken out.'
 
-/** "Reasons I love you" — one card at a time. 10–20 works well. Specific beats generic. */
+/**
+ * "Reasons I love you" — one card at a time, in your own words. 10–20 works well.
+ * Each thought gets its own card so it has room to land.
+ */
 export const reasons: string[] = [
-  'The way you hum when you think nobody’s listening.',
-  'You read the last page of a book first, and still cry at the end.',
-  'You remember the name of everyone’s dog and none of their owners.',
-  'The face you make when the food finally arrives.',
-  'You make every place feel like we’ve already been there before.',
-  'You still laugh at my jokes. Even the ones that don’t deserve it.',
-  'The way you say “we” when you talk about the future.',
-  'You’re kind to waiters, to strangers, and to me on my worst days.',
-  'You hold my hand on take-off, even though you’re the braver one.',
-  'You turn any rainy day into an adventure.',
-  'You make a house feel like a home.',
-  'After all this time, you’re still the first person I want to tell everything to.',
+  'I really admire you. Your ability, your grit, the way you focus.',
+  'You have such a high level of integrity and ethics.',
+  'You’re my North Star. I look at you, and I decide how I should be in life.',
+  'I’m a proud husband. I’m extremely proud of you, and of everything you have achieved.',
+  'I know the sky is the limit for you.',
+  'You complement me in ways I could never think of.',
+  'Life is easy only because you are with me.',
+  'I truly believe I’m lucky to have you in my life.',
+  'I always want to take care of you. I might not have said it enough.',
+  'I don’t like to see tears in your eyes.',
+  'I love you. I haven’t said that enough.',
 ]
 
-/** Digital "open when" letters. Each completes the sentence "Open when…". */
+/**
+ * Digital "open when" letters. Each completes the sentence "Open when…".
+ * Leave a blank line between paragraphs.
+ */
 export const openWhen: OpenWhenLetter[] = [
-  {
-    id: 'miss-me',
-    when: 'you miss me',
-    body:
-      'I’m closer than it feels. Close your eyes and think of the last time we laughed until it hurt. Stay there for a minute. Then text me, because I’ll answer faster than you expect.',
-  },
   {
     id: 'bad-day',
     when: 'you’re having a bad day',
-    body:
-      'Breathe. It’s one day, and you have survived every worst one so far. I was there for most of them. You’re allowed to be tired. You’re not allowed to be alone in it. Call me, or let me bring takeaway.',
+    body: `
+      Take a slow breath. Let the day be heavy for a little while, then put it down.
+
+      Look at how far you have come. What you have achieved in life is already a dream come true for the person you were when you first started working. And I know you have everything it takes to achieve whatever you set out to.
+
+      You don’t have to fix anything tonight. Just rest. I’m proud of you, and I’m right here.
+    `,
   },
   {
     id: 'need-a-laugh',
     when: 'you need a laugh',
-    body:
-      'Remember the tuk-tuk. Remember my haircut. Remember me saying “I know exactly where we are”. I did not. Neither of us did. We still got the best dinner of the year.',
+    body: `
+      Do you remember how I pose every single time I shop? And you laugh. You wonder how someone can be as self-centered as me, and then you laugh at my pettiness anyway.
+
+      I know, I’m ridiculous. But if that’s what gets me your laugh, I will happily pose all day.
+    `,
   },
   {
     id: 'first-days',
     when: 'you want to remember our first days',
     short: 'you miss our first days',
-    body:
-      'We were so nervous and so sure at the same time. I thought I couldn’t possibly love you more than I did back then. I was wrong. I keep being wrong about that, and it’s my favourite mistake.',
+    body: `
+      Remember how nervous you were, with all those questions? And there I was, delusional, assuming you were with me completely.
+
+      And then, after all that time, you said no.
+
+      The best thing that ever happened to me was you saying no. Thank you for that.
+    `,
   },
   {
     id: 'reminder',
@@ -59,29 +70,17 @@ export const openWhen: OpenWhenLetter[] = [
   },
 ]
 
-/**
- * The final letter, revealed paragraph by paragraph. The sign-off name comes from `site.from`.
- * These are the words from the recorded message. If you record it, say it just like this.
- */
+/** The final letter, revealed paragraph by paragraph. The sign-off name comes from `site.from`. */
 export const finalLetter = {
-  greeting: 'My love,',
+  greeting: 'Hey, my love,',
   paragraphs: [
-    'We’ve been together for nine years now, and we have changed. As individuals, and as a couple.',
-    'There are so many more years ahead of us, and I know we will be stronger.',
-    'I’m so proud of you, and so proud to have you in my life.',
-    'Next year, we definitely want to have this sweet little family of ours. And we would love it to be nothing but love.',
-    'I’m sorry for all the troubles I’ve caused. I’m sure I’ll do better.',
-    'Happy anniversary.',
+    'We’ve been together for nine years. It feels like a blink and a lifetime at the same time, and I still can’t get over how much we have been through.',
+    'We bought a car. We learned to drive. We built Design Solace, and we were business partners like no other couple. We built a house, our dream home, a happy place for us. We travelled the world.',
+    'And through all of it, you managed to survive someone like me. I don’t know how you do it, and I am so grateful that you do.',
+    'You helped me transform my career. You changed my life. Whatever I am today, you are a big part of it.',
+    'Whenever things feel heavy, look at everything we have already done. There are more than enough reasons for us to be happy. So let’s not be sad.',
+    'I know there is a beautiful chapter waiting for us, and I know we will walk into it stronger. We will be a beautiful family. We will welcome our newest family member with our hearts wide open, and we will be extremely caring, loving parents.',
+    'I love you, a lot. Let’s be together in this journey, the way we have been in everything else.',
   ],
   signOff: 'Forever yours,',
-}
-
-/** A short letter to yourselves, shown at the very end. */
-export const futureLetter = {
-  greeting: 'Dear us, five years from now,',
-  paragraphs: [
-    'I hope we still have the blanket. I hope the takeaway place still knows our order.',
-    'I hope we’ve been to at least four places on the list, and argued about the rest.',
-    'I hope you still laugh before the punchline. Whatever has changed, I hope the table is still a little wobbly, and that we’re still saving it for each other.',
-  ],
 }
