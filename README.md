@@ -145,6 +145,8 @@ gh repo create our-little-universe --private --source . --push
 
 ## GitHub Pages (a public preview)
 
+Live at **https://kapiljdesign.github.io/Anniversary-/**
+
 `.github/workflows/deploy-pages.yml` builds the site and publishes it to GitHub Pages every time you push to `main`. The Pages build sets `VITE_BASE=./` (a relative base), so the site works from `https://<user>.github.io/<repo>/`. The build also leaves out photos that no page uses.
 
 **There is no password on GitHub Pages.** It is static hosting, so anyone with the link can open the whole experience, and while the repository is public they can also read its photos and the letter. The page asks search engines not to index it, which is a request, not a lock. Use Pages to preview and to share with people you trust. For the real surprise, deploy the password-protected version to Cloudflare (above).
